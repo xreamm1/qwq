@@ -1,0 +1,7 @@
+import {initLanguage,translate,t} from './app/translate.js';
+import {renderEffect} from './app/renderer.js';
+const list=['Characters','LEGO','Dither','Voxel','Halftone','Mosaic','Cyanotype','Frosted Glass'];
+const grid=document.getElementById('gallery-grid'),cards=[];
+for(const name of list){const a=document.createElement('a');a.className='card';a.href='/app/?demo=1&style='+encodeURIComponent(name);const img=document.createElement('img');img.alt=name;img.src='/landing-assets/hero/characters-before-1280.webp';const row=document.createElement('div'),label=document.createElement('span'),small=document.createElement('small');label.textContent=name;small.textContent='Try this style';row.append(label,small);a.append(img,row);grid.append(a);cards.push({name,img,label});}
+const sample=new Image();sample.onload=()=>{const src=document.createElement('canvas');src.width=400;src.height=300;src.getContext('2d').drawImage(sample,0,0,400,300);for(const {name,img} of cards){const c=renderEffect(src,name,.5,{size:8,palette:'Original',ramp:' .,:;-=+xX08S#@',mono:false,invert:false,background:'#050505'});img.src=c.toDataURL('image/webp',.9);}};sample.src='/landing-assets/hero/characters-before-1280.webp';
+initLanguage(()=>{cards.forEach(c=>c.label.textContent=t(c.name));});translate();document.getElementById('comparison').oninput=e=>{const x=e.target.value;document.getElementById('after').style.clipPath=`inset(0 0 0 ${x}%)`;document.getElementById('divider').style.left=x+'%';};
